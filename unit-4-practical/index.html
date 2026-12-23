@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Marks Calculator</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --success: #047857;
+      --success-bg: #d1fae5;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #3730a3 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 2.25rem 1rem;
+    }
+
+    header h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+    }
+
+    header p {
+      margin: 0;
+      color: #c7d2fe;
+      font-size: 0.98rem;
+    }
+
+    main {
+      width: 100%;
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h2 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      color: #1e293b;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.5rem;
+    }
+
+    .field {
+      margin-bottom: 0.95rem;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    input.invalid {
+      border-color: var(--danger);
+      background-color: #fff5f5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 10px;
+      padding: 0.72rem 1rem;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .error-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.9rem;
+      border: 1px solid #fecaca;
+    }
+
+    .error-box.visible {
+      display: block;
+    }
+
+    .error-box ul {
+      margin: 0.3rem 0 0 1.2rem;
+      padding: 0;
+    }
+
+    .placeholder-note {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0.5rem 0 0;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .stat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 0.15rem;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .grade-pass {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .grade-fail {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #10b981);
+      transition: width 0.35s ease;
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+
+    .breakdown-table th,
+    .breakdown-table td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.45rem 0.35rem;
+      text-align: left;
+    }
+
+    .breakdown-table th:last-child,
+    .breakdown-table td:last-child {
+      text-align: right;
+    }
+
+    .scale-list {
+      margin: 0.5rem 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 1.25rem 1rem;
+      font-size: 0.88rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 780px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .subjects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Interactive Student Marks Calculator</h1>
+    <p>Enter marks for five subjects (0&ndash;100 each) to calculate total, percentage, and grade.</p>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Enter Student Details</h2>
+        <form id="marks-form" novalidate>
+          <div class="field">
+            <label for="student-name">Student Name</label>
+            <input type="text" id="student-name" name="studentName" placeholder="e.g. Rohan Patel" required>
+          </div>
+
+          <div class="subjects-grid">
+            <div class="field">
+              <label for="sub-html">HTML &amp; CSS (0&ndash;100)</label>
+              <input type="number" id="sub-html" data-subject="HTML & CSS" min="0" max="100" step="any" placeholder="0 - 100" required>
+            </div>
+            <div class="field">
+              <label for="sub-js">JavaScript (0&ndash;100)</label>
+              <input type="number" id="sub-js" data-subject="JavaScript" min="0" max="100" step="any" placeholder="0 - 100" required>
+            </div>
+            <div class="field">
+              <label for="sub-dsa">Data Structures (0&ndash;100)</label>
+              <input type="number" id="sub-dsa" data-subject="Data Structures" min="0" max="100" step="any" placeholder="0 - 100" required>
+            </div>
+            <div class="field">
+              <label for="sub-cn">Computer Networks (0&ndash;100)</label>
+              <input type="number" id="sub-cn" data-subject="Computer Networks" min="0" max="100" step="any" placeholder="0 - 100" required>
+            </div>
+            <div class="field">
+              <label for="sub-math">Engineering Mathematics (0&ndash;100)</label>
+              <input type="number" id="sub-math" data-subject="Engineering Mathematics" min="0" max="100" step="any" placeholder="0 - 100" required>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="calculate-btn" class="btn-primary">Calculate Result</button>
+            <button type="button" id="reset-btn" class="btn-secondary">Reset</button>
+          </div>
+
+          <div id="error-box" class="error-box" role="alert" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <section class="card" aria-labelledby="result-heading">
+          <h2 id="result-heading">Result Summary</h2>
+          <div id="result-output" aria-live="polite">
+            <p class="placeholder-note">
+              Fill in the student name and marks for all five subjects, then click
+              <strong>Calculate Result</strong> to view the report here.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="scale-heading">
+          <h2 id="scale-heading">Grading Scale</h2>
+          <ul class="scale-list">
+            <li><strong>A+</strong>: 90% &ndash; 100% (Outstanding)</li>
+            <li><strong>A</strong>: 80% &ndash; 89.99% (Excellent)</li>
+            <li><strong>B+</strong>: 70% &ndash; 79.99% (Very Good)</li>
+            <li><strong>B</strong>: 60% &ndash; 69.99% (Good)</li>
+            <li><strong>C</strong>: 50% &ndash; 59.99% (Average)</li>
+            <li><strong>D</strong>: 40% &ndash; 49.99% (Pass)</li>
+            <li><strong>F</strong>: Below 40% (Fail)</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Web Development Laboratory &bull; RU-100-01-00002-V2, Practical 4 (JavaScript Fundamentals)</p>
+  </footer>
+
+  <script>
+    const MAX_PER_SUBJECT = 100;
+    const MIN_MARK = 0;
+
+    const studentNameInput = document.getElementById("student-name");
+    const subjectInputs = Array.from(document.querySelectorAll("[data-subject]"));
+    const calculateBtn = document.getElementById("calculate-btn");
+    const resetBtn = document.getElementById("reset-btn");
+    const errorBox = document.getElementById("error-box");
+    const resultOutput = document.getElementById("result-output");
+
+    // Calculate total marks and percentage from an array of numeric scores
+    function calculateTotals(scores) {
+      const total = scores.reduce((sum, score) => sum + score, 0);
+      const maxTotal = scores.length * MAX_PER_SUBJECT;
+      const percentage = (total / maxTotal) * 100;
+      return { total, maxTotal, percentage };
+    }
+
+    // Assign grade and remark using conditional statements
+    function assignGrade(percentage) {
+      if (percentage >= 90) {
+        return { grade: "A+", remark: "Outstanding", passed: true };
+      } else if (percentage >= 80) {
+        return { grade: "A", remark: "Excellent", passed: true };
+      } else if (percentage >= 70) {
+        return { grade: "B+", remark: "Very Good", passed: true };
+      } else if (percentage >= 60) {
+        return { grade: "B", remark: "Good", passed: true };
+      } else if (percentage >= 50) {
+        return { grade: "C", remark: "Average", passed: true };
+      } else if (percentage >= 40) {
+        return { grade: "D", remark: "Pass", passed: true };
+      } else {
+        return { grade: "F", remark: "Needs Improvement (Fail)", passed: false };
+      }
+    }
+
+    // Validate name and all five subject inputs
+    function validateInputs() {
+      const errors = [];
+      const entries = [];
+
+      studentNameInput.classList.remove("invalid");
+      const studentName = studentNameInput.value.trim();
+
+      if (studentName.length === 0) {
+        errors.push("Please enter the student's name.");
+        studentNameInput.classList.add("invalid");
+      }
+
+      subjectInputs.forEach((input) => {
+        input.classList.remove("invalid");
+        const label = input.dataset.subject;
+        const rawValue = input.value.trim();
+        const numericValue = Number(rawValue);
+
+        if (rawValue === "" || Number.isNaN(numericValue)) {
+          errors.push(`Enter valid numeric marks for ${label}.`);
+          input.classList.add("invalid");
+        } else if (numericValue < MIN_MARK || numericValue > MAX_PER_SUBJECT) {
+          errors.push(`${label} marks must be between ${MIN_MARK} and ${MAX_PER_SUBJECT}.`);
+          input.classList.add("invalid");
+        } else {
+          entries.push({ subject: label, marks: numericValue });
+        }
+      });
+
+      return { errors, studentName, entries };
+    }
+
+    function showErrors(errors) {
+      errorBox.innerHTML = "";
+      const title = document.createElement("strong");
+      title.textContent = "Please fix the following input issues:";
+      const list = document.createElement("ul");
+
+      errors.forEach((message) => {
+        const li = document.createElement("li");
+        li.textContent = message;
+        list.appendChild(li);
+      });
+
+      errorBox.appendChild(title);
+      errorBox.appendChild(list);
+      errorBox.classList.add("visible");
+    }
+
+    function clearErrors() {
+      errorBox.innerHTML = "";
+      errorBox.classList.remove("visible");
+    }
+
+    // Dynamically render result card via DOM manipulation
+    function renderResult(studentName, entries, totals, gradeInfo) {
+      resultOutput.innerHTML = "";
+
+      const headerRow = document.createElement("div");
+      headerRow.style.display = "flex";
+      headerRow.style.justifyContent = "space-between";
+      headerRow.style.alignItems = "center";
+      headerRow.style.gap = "0.5rem";
+      headerRow.style.flexWrap = "wrap";
+
+      const nameEl = document.createElement("div");
+      nameEl.style.fontWeight = "800";
+      nameEl.style.fontSize = "1.1rem";
+      nameEl.textContent = studentName;
+
+      const statusBadge = document.createElement("span");
+      statusBadge.className = `grade-badge ${gradeInfo.passed ? "grade-pass" : "grade-fail"}`;
+      statusBadge.textContent = gradeInfo.passed ? `PASS • Grade ${gradeInfo.grade}` : `FAIL • Grade ${gradeInfo.grade}`;
+
+      headerRow.appendChild(nameEl);
+      headerRow.appendChild(statusBadge);
+      resultOutput.appendChild(headerRow);
+
+      const grid = document.createElement("div");
+      grid.className = "result-grid";
+
+      const stats = [
+        { label: "Total Marks", value: `${Number(totals.total.toFixed(2))} / ${totals.maxTotal}` },
+        { label: "Percentage", value: `${totals.percentage.toFixed(2)}%` },
+        { label: "Grade", value: gradeInfo.grade },
+        { label: "Remark", value: gradeInfo.remark },
+      ];
+
+      stats.forEach((item) => {
+        const box = document.createElement("div");
+        box.className = "stat";
+
+        const label = document.createElement("div");
+        label.className = "stat-label";
+        label.textContent = item.label;
+
+        const val = document.createElement("div");
+        val.className = "stat-value";
+        if (item.label === "Remark") {
+          val.style.fontSize = "1rem";
+        }
+        val.textContent = item.value;
+
+        box.appendChild(label);
+        box.appendChild(val);
+        grid.appendChild(box);
+      });
+
+      resultOutput.appendChild(grid);
+
+      // Percentage progress bar
+      const track = document.createElement("div");
+      track.className = "progress-track";
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      if (!gradeInfo.passed) {
+        fill.style.background = "linear-gradient(90deg, #dc2626, #f97316)";
+      }
+      track.appendChild(fill);
+      resultOutput.appendChild(track);
+      requestAnimationFrame(() => {
+        fill.style.width = `${Math.min(100, Math.max(0, totals.percentage))}%`;
+      });
+
+      // Subject-wise breakdown table
+      const table = document.createElement("table");
+      table.className = "breakdown-table";
+
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      ["Subject", "Marks"].forEach((heading) => {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      entries.forEach((entry) => {
+        const tr = document.createElement("tr");
+        const tdSub = document.createElement("td");
+        tdSub.textContent = entry.subject;
+        const tdMark = document.createElement("td");
+        tdMark.textContent = `${entry.marks} / ${MAX_PER_SUBJECT}`;
+        tr.appendChild(tdSub);
+        tr.appendChild(tdMark);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+
+      resultOutput.appendChild(table);
+    }
+
+    function handleCalculate() {
+      const { errors, studentName, entries } = validateInputs();
+
+      if (errors.length > 0) {
+        showErrors(errors);
+        return;
+      }
+
+      clearErrors();
+      const scores = entries.map((entry) => entry.marks);
+      const totals = calculateTotals(scores);
+      const gradeInfo = assignGrade(totals.percentage);
+      renderResult(studentName, entries, totals, gradeInfo);
+    }
+
+    function handleReset() {
+      document.getElementById("marks-form").reset();
+      studentNameInput.classList.remove("invalid");
+      subjectInputs.forEach((input) => input.classList.remove("invalid"));
+      clearErrors();
+
+      resultOutput.innerHTML = "";
+      const note = document.createElement("p");
+      note.className = "placeholder-note";
+      note.textContent =
+        "Fill in the student name and marks for all five subjects, then click Calculate Result to view the report here.";
+      resultOutput.appendChild(note);
+    }
+
+    // Event listeners
+    calculateBtn.addEventListener("click", handleCalculate);
+    resetBtn.addEventListener("click", handleReset);
+  </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" role="img" aria-label="Modern adjustable LED desk lamp with warm glow">
+  <defs>
+    <linearGradient id="p4bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#p4bg)"/>
+  <!-- Light cone -->
+  <polygon points="334,132 160,360 440,360" fill="url(#cone)"/>
+  <!-- Shadow -->
+  <ellipse cx="268" cy="356" rx="92" ry="14" fill="#78350f" opacity="0.16"/>
+  <!-- Base -->
+  <rect x="190" y="330" width="150" height="26" rx="13" fill="#1e293b"/>
+  <rect x="210" y="324" width="110" height="8" rx="4" fill="#334155"/>
+  <!-- Arm -->
+  <line x1="252" y1="326" x2="210" y2="196" stroke="#1e293b" stroke-width="14" stroke-linecap="round"/>
+  <line x1="210" y1="196" x2="318" y2="106" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+  <!-- Joint -->
+  <circle cx="210" cy="196" r="14" fill="#f59e0b" stroke="#0f172a" stroke-width="4"/>
+  <!-- Lamp Shade -->
+  <path d="M278 122 L386 78 L412 132 L294 150 Z" fill="#0f172a"/>
+  <ellipse cx="350" cy="140" rx="52" ry="10" fill="#fef08a"/>
+</svg>
